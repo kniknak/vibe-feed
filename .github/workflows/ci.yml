@@ -1,9 +1,15 @@
 name: CI
 
+# hosted-minutes: allow runner — this repository is public: a standard GitHub-hosted runner bills nothing here, and a self-hosted one would run code from anyone's pull request
+
 on:
   push:
     branches: [main]
   pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:

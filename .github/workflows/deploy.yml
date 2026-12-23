@@ -1,5 +1,7 @@
 name: Deploy to GitHub Pages
 
+# hosted-minutes: allow runner — this repository is public: a standard GitHub-hosted runner bills nothing here, and a self-hosted one would run code from anyone's pull request
+
 on:
   push:
     branches: [main]
